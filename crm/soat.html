@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Soát lịch CRM ↔ Sheet (B210 §7.3)</title>
+  <style>
+    body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 20px; color: #1f2937; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .sub { color: #6b7280; margin: 0 0 16px; }
+    .tong { display: inline-block; padding: 6px 12px; border-radius: 8px; font-weight: 600; margin-bottom: 14px; }
+    .tong.ok { background: #dcfce7; color: #166534; } .tong.lech { background: #fee2e2; color: #991b1b; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 26px; }
+    th, td { border: 1px solid #e5e7eb; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; font-weight: 600; position: sticky; top: 0; }
+    td.lech { background: #fee2e2; color: #991b1b; font-weight: 600; }
+    td.thieu { background: #fef3c7; }
+    .nho { color: #6b7280; font-size: 12px; }
+    h2 { font-size: 16px; margin: 18px 0 8px; }
+  </style>
+</head>
+<body>
+  <h1>Soát lịch: CRM ↔ Google Sheet</h1>
+  <p class="sub">B210 §7.3 — chạy song song 7 ngày. Mỗi sự kiện CRM đặt cạnh dòng Sheet <b>ON</b> cùng ngày khai giảng + cùng vùng;
+    ô đỏ = lệch. 0 lệch ba ngày liền → khoá Sheet chỉ đọc, gỡ Sheet. Trang này chỉ người có link biết, không ghi gì.</p>
+  <div id="ketqua">Đang đọc CRM và Sheet…</div>
+
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const CRM_API = params.get('api') === 'test' || /^lich-test\./.test(location.hostname)
+    ? 'https://api-test.bke.app/api/public/schedule'
+    : 'https://crm-api.gnh.edu.vn/api/public/schedule';
+  const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/1S6BHr6MFR_-37EHV60ZXfS5_7DdnTAj7zEcCQ12wFsU/gviz/tq?tqx=out:csv&gid=0';
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const plain = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const pad2 = n => String(n).padStart(2, '0');
+  const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+
+  // dd/mm/yyyy (hoặc d/m/yyyy, yyyy-mm-dd) → yyyy-mm-dd
+  const toIso = v => {
+    const s = String(v || '').trim();
+    let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if (m) return `${m[3]}-${pad2(m[2])}-${pad2(m[1])}`;
+    m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return `${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
+    return '';
+  };
+  const dmy = iso => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '';
+
+  function parseCSV(text) {
+    const rows = []; let row = [], field = '', q = false;
+    text = String(text).replace(/^﻿/, '');
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c !== '"') { field += c; continue; } if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+      else if (c !== '\r') field += c;
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  const COLS = { start: 'tungay', end: 'denngay', status: 'trangthai', speaker: 'diengia', course: 'khoahoc',
+                 location: 'diadiem', mode: 'hinhthuc', fee: 'hocphi' };
+  function sheetRows(text) {
+    const rows = parseCSV(text).filter(r => r.some(c => c.trim()));
+    const head = rows.shift().map(plain);
+    const idx = {}; Object.entries(COLS).forEach(([k, h]) => { idx[k] = head.indexOf(h); });
+    return rows.map(r => { const o = {}; Object.keys(COLS).forEach(k => { o[k] = idx[k] >= 0 ? String(r[idx[k]] || '').trim() : ''; }); return o; });
+  }
+
+  const sheetRegion = r => /zoom/i.test(r.location) || /^zoom$/i.test(r.mode) ? 'online'
+    : /hồ chí minh|hcm|sài gòn/i.test(r.location) ? 'hcm' : /hà nội/i.test(r.location) ? 'hn' : 'tinh';
+  const sheetMode = m => /offline\s*(và|va|&|\+)\s*zoom/i.test(m) ? 'hybrid' : /zoom|online/i.test(m) ? 'online' : 'offline';
+  const MODE_LABEL = { offline: 'Offline', online: 'Zoom', hybrid: 'Offline và Zoom' };
+  const REGION_LABEL = { hcm: 'Hồ Chí Minh', hn: 'Hà Nội', online: 'Zoom', tinh: 'Tỉnh khác', '': '(trống)' };
+
+  // Giá CRM đang áp hôm nay, dạng so được với ô Học phí của Sheet.
+  function crmFee(p) {
+    if (!p) return { key: '', show: '(trống)' };
+    if (p.text) return { key: plain(p.text), show: p.text };
+    let amt = p.amount; if (p.lateAmount && p.earlyUntil && today > p.earlyUntil) amt = p.lateAmount;
+    if (amt == null) return { key: '', show: '(trống)' };
+    const late = p.lateAmount && !(p.earlyUntil && today > p.earlyUntil) ? ` (muộn ${Number(p.lateAmount).toLocaleString('vi-VN')})` : '';
+    return { key: String(amt), show: (p.from ? 'Từ ' : '') + Number(amt).toLocaleString('vi-VN') + late, late: p.lateAmount };
+  }
+  const sheetFeeKey = f => /\d/.test(f) && !/[a-zà-ỹ]/i.test(f) ? String(parseInt(f.replace(/\D/g, ''), 10)) : plain(f);
+
+  let crm, sheet;
+  try {
+    const [a, b] = await Promise.all([
+      fetch(CRM_API, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('CRM HTTP ' + r.status); return r.json(); }),
+      fetch(SHEET_CSV, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('Sheet HTTP ' + r.status); return r.text(); })
+    ]);
+    crm = a.data; sheet = sheetRows(b);
+  } catch (e) {
+    document.getElementById('ketqua').innerHTML = '<p class="tong lech">Không đọc được: ' + esc(e.message) + '</p>';
+    return;
+  }
+
+  // Dòng Sheet ON chưa kết thúc (Đến ngày, trống thì Từ ngày — đúng luật trang lịch cũ đang chạy).
+  const sheetOn = sheet.filter(r => /^on$/i.test(r.status))
+    .map(r => ({ ...r, startIso: toIso(r.start), endIso: toIso(r.end), region: sheetRegion(r), modeKey: sheetMode(r.mode) }))
+    .filter(r => r.startIso && (r.endIso || r.startIso) >= today);
+  const used = new Set();
+  let lech = 0;
+
+  const rows = crm.items.map(it => {
+    const i = sheetOn.findIndex((r, k) => !used.has(k) && r.startIso === it.openDate && r.region === (it.region || 'tinh'));
+    const s = i >= 0 ? sheetOn[i] : null; if (s) used.add(i);
+    const cells = [];
+    const cell = (crmVal, sheetVal, bad) => { if (bad) lech++; return `<td class="${bad ? 'lech' : ''}">${esc(crmVal)}<div class="nho">Sheet: ${esc(sheetVal)}</div></td>`; };
+    const fee = crmFee(it.price);
+    if (!s) {
+      lech++;
+      return `<tr><td>${esc(it.title)}<div class="nho">${esc(it.id)}</div></td><td>${dmy(it.openDate)} → ${dmy(it.endDate)}</td>`
+        + `<td>${esc(REGION_LABEL[it.region] || it.regionLabel)}</td><td>${esc(MODE_LABEL[it.mode] || it.mode)}</td><td>${esc(fee.show)}</td>`
+        + `<td class="lech">Không có dòng Sheet ON cùng ngày + vùng</td></tr>`;
+    }
+    const feeBad = fee.key !== sheetFeeKey(s.fee) && !(fee.late && String(fee.late) === sheetFeeKey(s.fee));
+    cells.push(`<td>${esc(it.title)}<div class="nho">Sheet: ${esc(s.course)} · ${esc(it.id)}</div></td>`);
+    cells.push(cell(`${dmy(it.openDate)} → ${dmy(it.endDate)}`, `${s.start} → ${s.end || '(trống)'}`, s.endIso !== it.endDate));
+    cells.push(`<td>${esc(REGION_LABEL[it.region] || it.regionLabel)}<div class="nho">Sheet: ${esc(s.location)}</div></td>`);
+    cells.push(cell(MODE_LABEL[it.mode] || it.mode, s.mode || '(trống)', s.modeKey !== it.mode));
+    cells.push(cell(fee.show, s.fee || '(trống)', feeBad));
+    cells.push(`<td class="nho">${esc(it.speaker || '⚠ CRM thiếu diễn giả')} · Sheet: ${esc(s.speaker)}</td>`);
+    return '<tr>' + cells.join('') + '</tr>';
+  });
+
+  const sheetOnly = sheetOn.filter((_, k) => !used.has(k));
+  lech += sheetOnly.length;
+
+  document.getElementById('ketqua').innerHTML =
+    `<div class="tong ${lech ? 'lech' : 'ok'}">${lech ? lech + ' chỗ lệch' : '0 lệch'} · CRM ${crm.items.length} sự kiện · Sheet ON ${sheetOn.length} dòng · hôm nay ${dmy(today)}`
+    + ` · CRM dựng lúc ${esc((crm.generatedAt || '').slice(11, 16))}</div>`
+    + `<h2>Sự kiện CRM (trang lịch đang hiện)</h2><table><thead><tr><th>Sự kiện</th><th>Ngày</th><th>Vùng</th><th>Hình thức</th><th>Học phí</th><th>Diễn giả</th></tr></thead>`
+    + `<tbody>${rows.join('')}</tbody></table>`
+    + `<h2>Dòng Sheet ON không ghép được với CRM (${sheetOnly.length})</h2>`
+    + (sheetOnly.length
+      ? `<table><thead><tr><th>Khoá học (Sheet)</th><th>Ngày</th><th>Địa điểm</th><th>Hình thức</th><th>Học phí</th></tr></thead><tbody>`
+        + sheetOnly.map(r => `<tr><td class="lech">${esc(r.course)}</td><td>${esc(r.start)} → ${esc(r.end || '(trống)')}</td><td>${esc(r.location)}</td><td>${esc(r.mode)}</td><td>${esc(r.fee)}</td></tr>`).join('')
+        + '</tbody></table>'
+      : '<p>Không có.</p>');
+})();
+</script>
+</body>
+</html>

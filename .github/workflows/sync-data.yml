@@ -1,15 +1,20 @@
-# Đồng bộ lịch khóa học từ Google Sheet vào data.json, rồi deploy lên Pages.
+# Đồng bộ hai bản dự phòng của trang lịch, rồi deploy lên Pages:
+#   - data.json      ← Google Sheet   (trang gốc index.html, đang chạy)
+#   - crm/du-lieu.json ← API CRM /api/public/schedule (trang crm/index.html, B210)
 #
-# data.json là LỚP DỰ PHÒNG: bình thường trang đọc thẳng Google Sheet nên sửa
-# Sheet là thấy ngay. File này chỉ được dùng khi Google lỗi/chậm.
+# Cả hai là LỚP DỰ PHÒNG: bình thường trang đọc thẳng nguồn (Sheet / API) nên
+# sửa là thấy ngay. Hai file này chỉ được dùng khi nguồn lỗi/chậm.
+# API CRM chưa có (404, B210 chưa lên prod) thì bước CRM bỏ qua, không báo lỗi.
 #
 # Không cần khai báo ID Sheet ở đây — workflow tự đọc từ khối `const SHEET`
 # trong index.html, nên chỉ có duy nhất một chỗ để sửa cấu hình.
-name: Đồng bộ dữ liệu từ Google Sheet
+name: Đồng bộ dữ liệu lịch (Sheet + CRM)
 
 on:
   schedule:
-    - cron: '5 * * * *'   # mỗi giờ (giờ UTC, GitHub có thể chạy trễ vài phút)
+    # 2 lần/giờ, lệch đầu giờ: GitHub hay BỎ lượt chạy lúc đầu giờ (đông máy) —
+    # lịch '5 * * * *' cũ chỉ chạy 2 lần trong 45 giờ (30/11–02/12/2026).
+    - cron: '17,47 * * * *'
   workflow_dispatch:      # bấm tay trong tab Actions khi muốn cập nhật ngay
 
 permissions:
@@ -59,16 +64,22 @@ jobs:
           SHEET_GID: ${{ steps.cfg.outputs.gid }}
         run: node scripts/sync-sheet.mjs
 
+      # Script tự giữ bản cũ khi API lỗi/404/rỗng (thoát 0); continue-on-error chỉ
+      # để lỗi bất ngờ của bước này không chặn phần Sheet phía dưới.
+      - name: Chụp API CRM vào crm/du-lieu.json
+        continue-on-error: true
+        run: node scripts/sync-crm.mjs
+
+      # git status (không phải git diff) để thấy cả crm/du-lieu.json lần đầu tạo.
       - name: Commit nếu dữ liệu có thay đổi
-        if: steps.cfg.outputs.id != ''
         run: |
-          if git diff --quiet -- data.json; then
-            echo "data.json trong repo không đổi."
+          if [ -z "$(git status --porcelain -- data.json crm/du-lieu.json)" ]; then
+            echo "data.json và crm/du-lieu.json trong repo không đổi."
           else
             git config user.name  "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data.json
-            git commit -m "Đồng bộ lịch khóa học từ Google Sheet"
+            git add data.json crm/du-lieu.json 2>/dev/null || git add data.json
+            git commit -m "Đồng bộ dữ liệu lịch (Sheet / CRM)"
             git push
           fi
 
@@ -77,26 +88,28 @@ jobs:
       # web sẽ mãi là bản cũ.
       - name: Setup Pages
         id: pages
-        if: steps.cfg.outputs.id != ''
         uses: actions/configure-pages@v5
 
       # So với bản ĐANG CHẠY trên web, không so với repo. Nếu lần trước đã commit
       # mà bước deploy hỏng, repo đã "không đổi" nhưng web vẫn cũ → lần này deploy bù.
       # ?t= để lấy bản mới, không lấy bản CDN còn giữ.
-      - name: So data.json với bản trên web
+      - name: So dữ liệu với bản trên web
         id: live
-        if: steps.cfg.outputs.id != ''
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
-          if curl -fsSL "$BASE_URL/data.json?t=$(date +%s)" -o "$RUNNER_TEMP/live.json" \
-             && cmp -s "$RUNNER_TEMP/live.json" data.json; then
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
-            echo "Bản trên web đã khớp, bỏ qua deploy."
-          else
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-            echo "Bản trên web khác hoặc không tải được, deploy."
-          fi
+          deploy=false
+          for f in data.json crm/du-lieu.json; do
+            [ -f "$f" ] || continue
+            if curl -fsSL "$BASE_URL/$f?t=$(date +%s)" -o "$RUNNER_TEMP/live.json" \
+               && cmp -s "$RUNNER_TEMP/live.json" "$f"; then
+              echo "$f: bản trên web đã khớp."
+            else
+              echo "$f: bản trên web khác hoặc chưa có → cần deploy."
+              deploy=true
+            fi
+          done
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
 
       - name: Upload artifact
         if: steps.live.outputs.deploy == 'true'

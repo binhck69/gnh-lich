@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch khoá học BKE</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- jQuery & DataTables -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+
+  <style>
+    /* Mobile Carousel Styles */
+#carouselTrack {
+  touch-action: pan-y pinch-zoom;
+}
+
+.carousel-tile {
+  flex: 0 0 100%;
+  width: 100%;
+  min-height: 320px;
+  padding: 1.5rem 3rem; /* Tăng padding trái phải */
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-tile h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.carousel-tile .tile-divider {
+  top: 46px;
+}
+
+.carousel-tile ul {
+  list-style: none;
+  margin: 0;
+  padding-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  max-height: 240px;  /* ← Tăng lên 240px */
+  overflow-y: auto;
+  padding-right: 0.5rem; /* ← Thêm padding cho scrollbar */
+}
+
+.carousel-tile ul li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.carousel-tile ul::-webkit-scrollbar {
+  width: 6px;
+}
+
+.carousel-tile ul::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.carousel-tile ul::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+/* Carousel Dots */
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+  width: 24px;
+  border-radius: 4px;
+  background: #4f46e5;
+}
+
+/* Disable buttons when at edges */
+#carouselPrev:disabled,
+#carouselNext:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+    /* Custom styles that can't be replaced with Tailwind */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    /* Desktop: Disable body scroll */
+    @media (min-width: 1201px) {
+      body {
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    /* DataTables custom styles */
+    #courses thead th {
+      background: #2EC7BE !important;
+      color: #fff !important;
+      font-weight: 700 !important;
+      font-size: 18px !important;
+      position: sticky;
+      top: 80px;
+      z-index: 50;
+      box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.4);
+      border-bottom: 2px solid #178a7a !important;
+    }
+
+    @media (min-width: 1201px) {
+      #courses thead th {
+        top: 0;
+      }
+    }
+
+    #courses tbody td {
+      color: #1D3F59;
+      font-size: 15px;
+    }
+
+    #courses tbody tr:hover {
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate {
+      color: #64748b;
+      font-size: .85rem;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin: 0 .25rem;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+      background: #4f46e5 !important;
+      color: #fff !important;
+    }
+
+    .dataTables_scrollHead {
+      position: sticky;
+      top: 80px;
+      z-index: 45;
+      background: #fff;
+    }
+
+    @media (min-width: 1201px) {
+      .dataTables_scrollHead {
+        top: 0;
+      }
+    }
+
+    /* Custom scrollbar for mobile */
+    @media (max-width: 1200px) {
+      body {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(79, 70, 229, 0.4) transparent;
+      }
+      
+      body::-webkit-scrollbar {
+        width: 8px;
+      }
+      
+      body::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      
+      body::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, rgba(79, 70, 229, 0.6) 0%, rgba(124, 58, 237, 0.6) 100%);
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      body::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, rgba(79, 70, 229, 0.8) 0%, rgba(124, 58, 237, 0.8) 100%);
+      }
+    }
+
+    /* Tile scrollbar */
+    .upcoming-tile ul {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,.3) transparent;
+    }
+
+    .upcoming-tile ul::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .upcoming-tile ul::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .upcoming-tile ul::-webkit-scrollbar-thumb {
+      background-color: rgba(255,255,255,.3);
+      border-radius: 3px;
+    }
+
+    .upcoming-tile ul::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(255,255,255,.5);
+    }
+
+    /* HN tile scrollbar */
+    #tile-hn ul {
+      scrollbar-color: rgba(57, 131, 152, 0.6) transparent;
+    }
+
+    #tile-hn ul::-webkit-scrollbar-thumb {
+      background-color: rgba(57, 131, 152, 0.6);
+    }
+
+    #tile-hn ul::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(57, 131, 152, 0.6);
+    }
+
+    /* Animations */
+    @keyframes slideInUp {
+      from {
+        transform: translateX(-50%) translateY(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOutDown {
+      from {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(-50%) translateY(100%);
+        opacity: 0;
+      }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-4px);
+      }
+      60% {
+        transform: translateY(-2px);
+      }
+    }
+
+    .mobile-scroll-indicator.visible {
+      display: flex !important;
+      animation: slideInUp 0.4s ease-out;
+    }
+
+    .mobile-scroll-indicator.hiding {
+      animation: slideOutDown 0.3s ease-in forwards;
+    }
+
+    .mobile-scroll-indicator-icon {
+      animation: bounce 2s infinite;
+    }
+
+    /* Tile divider animation */
+    .tile-divider {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255,255,255,.5);
+    }
+
+    #tile-hn .tile-divider {
+      background: rgba(57, 131, 152, 0.2);
+    }
+
+    #tile-hcm .tile-divider {
+      background: rgba(29, 63, 89, 0.1);
+    }
+
+    #tile-other .tile-divider {
+      background: rgba(29, 63, 89, 0.1);
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'vietnam': ['Be Vietnam Pro', 'sans-serif'],
+          },
+          colors: {
+            'primary': '#4f46e5',
+            'teal': '#2EC7BE',
+            'teal-dark': '#178a7a',
+            'navy': '#1D3F59',
+            'zoom-blue': '#2D8CFF',
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-gray-900 p-6 min-h-screen lg:h-screen lg:overflow-hidden">
+  <div class="max-w-7xl mx-auto bg-white rounded-xl shadow-lg lg:h-[calc(100vh-3rem)] lg:flex lg:flex-col">
+    
+    <!-- Header -->
+
+
+    <!-- Main Content -->
+    <main class="p-0 lg:p-8 lg:flex-1 lg:flex lg:flex-col lg:overflow-hidden">
+      
+      <!-- Mobile Introduction Section -->
+      <section class="hidden max-lg:flex flex-col gap-5 mb-6">
+        <div class="text-center px-2">
+          <h1 class="text-3xl md:text-4xl font-bold text-[#1e5a6f] mb-2 leading-tight">
+            Lịch sự kiện và các khóa học tại BKE
+          </h1>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Là sự kết hợp giữa <strong class="text-[#1e5a6f] font-semibold">khoa học & đạo học</strong><br>
+            dựa trên nền tảng của 3 GỐC RỄ: <strong class="text-[#1e5a6f] font-semibold">Đạo Đức-Trí Tuệ-Nghị Lực</strong>
+          </p>
+        </div>
+
+        <!-- Info Card -->
+        <div class="bg-teal rounded-2xl p-5 shadow-lg text-white max-w-[95%] mx-auto">
+          <h2 class="text-lg font-bold mb-4 text-left leading-snug">
+            Bạn chưa biết bắt đầu từ đâu?
+          </h2>
+          <div class="flex items-start gap-3 mb-5">
+            <img src="https://w.ladicdn.com/5e8449c2481e7d0f79868b5d/lotrinh-20220213045012.svg" alt="Lộ trình" class="w-11 h-11 flex-shrink-0">
+            <p class="text-sm leading-relaxed flex-1">
+              Tham khảo hành trình học tập <strong class="font-bold">hiệu quả</strong> của BKE
+            </p>
+          </div>
+          <a href="https://bke.edu.vn/hanhtrinh/" target="_blank" 
+             class="inline-flex items-center justify-center gap-2 bg-white text-teal px-7 py-3 rounded-full font-semibold text-sm transition-all hover:shadow-lg hover:-translate-y-0.5 hover:bg-gray-50 mx-auto">
+            Tại đây <i class="fas fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Action Buttons - LUÔN NGANG TRÊN MOBILE -->
+        <div class="flex gap-3 px-1">
+          <button class="intro-action-btn flex-1 flex flex-col items-center justify-center gap-2 p-3.5 border-2 border-slate-300 rounded-xl bg-white text-gray-900 text-xs font-semibold cursor-pointer transition-all hover:border-teal hover:text-teal hover:-translate-y-0.5 hover:shadow-md active:border-teal active:text-teal leading-tight">
+            <i class="fas fa-user-circle text-2xl text-gray-900 transition-colors"></i>
+            <span class="text-center break-words">Hướng dẫn ghi danh</span>
+          </button>
+          <button class="intro-action-btn-share flex-1 flex flex-col items-center justify-center gap-2 p-3.5 border-2 border-slate-300 rounded-xl bg-white text-gray-900 text-xs font-semibold cursor-pointer transition-all hover:border-teal hover:text-teal hover:-translate-y-0.5 hover:shadow-md active:border-teal active:text-teal leading-tight">
+            <i class="fas fa-users text-2xl text-gray-900 transition-colors"></i>
+            <span class="text-center break-words">Các buổi chia sẻ cộng đồng</span>
+          </button>
+        </div>
+        <!-- Mobile Highlights Carousel -->
+<section id="mobileHighlights" class="lg:hidden mb-6 px-1">
+  <div class="relative">
+    <!-- Carousel Container -->
+    <div class="overflow-hidden rounded-xl">
+      <div id="carouselTrack" class="flex transition-transform duration-500 ease-out">
+        <!-- Tiles sẽ được render bằng JS -->
+      </div>
+    </div>
+    
+    <!-- Navigation Buttons -->
+   <!-- Navigation Buttons - UPDATED -->
+<button id="carouselPrev" class="absolute left-1 top-1/2 -translate-y-1/2 w-9 h-9 bg-white/95 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center text-gray-700 transition-all hover:bg-white hover:scale-110 active:scale-95 z-10">
+  <i class="fas fa-chevron-left text-sm"></i>
+</button>
+<button id="carouselNext" class="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 bg-white/95 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center text-gray-700 transition-all hover:bg-white hover:scale-110 active:scale-95 z-10">
+  <i class="fas fa-chevron-right text-sm"></i>
+</button>
+    
+    <!-- Dots Indicator -->
+    <div id="carouselDots" class="flex justify-center gap-2 mt-4">
+      <!-- Dots sẽ được render bằng JS -->
+    </div>
+  </div>
+</section>
+      </section>
+
+      <!-- Desktop Highlights -->
+      <section id="desktopHighlights" class="hidden lg:grid lg:grid-cols-4 gap-5 mb-6"></section>
+
+      <!-- Search Section -->
+      <section class="sticky top-0 z-[100] bg-white px-8 py-4 -mx-8 mb-8 shadow-md lg:static lg:px-0 lg:py-0 lg:mb-6 lg:shadow-none">
+        <div class="relative max-w-2xl mx-auto">
+          <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input id="globalSearch" 
+                 class="w-full pl-12 pr-5 py-3.5 border-2 border-gray-200 rounded-full text-sm transition-all focus:outline-none focus:border-primary focus:shadow-lg focus:-translate-y-0.5 bg-white placeholder:text-gray-400 placeholder:font-normal" 
+                 placeholder="Tìm kiếm thông tin khóa học, giảng viên, địa điểm..."
+                 autocomplete="off">
+        </div>
+        <p id="lichCapNhat" class="text-center text-xs text-gray-400 mt-2 mb-0"></p>
+      </section>
+
+      <!-- Desktop Table -->
+      <div class="hidden lg:flex lg:flex-1 lg:flex-col lg:overflow-hidden">
+        <div class="flex-1 overflow-y-auto rounded-lg shadow-sm">
+          <table id="courses" class="display nowrap w-full">
+            <thead>
+              <tr>
+                <th class="text-center p-4">KHÓA HỌC</th>
+                <th class="text-center p-4">GIẢNG VIÊN</th>
+                <th class="text-center p-4">THỜI GIAN</th>
+                <th class="text-center p-4">ĐỊA ĐIỂM</th>
+                <th class="text-center p-4">HÌNH THỨC</th>
+              </tr>
+            </thead>
+            <tbody class="text-center"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mobile Cards -->
+      <div id="mobileCardContainer" class="flex lg:hidden flex-col gap-6"></div>
+    </main>
+  </div>
+
+  <!-- Mobile Scroll Indicator -->
+  <div id="mobileScrollIndicator" 
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-teal/70 backdrop-blur-md text-white px-4 py-3 rounded-full shadow-lg hidden items-center gap-2 text-sm font-medium z-[1000] border border-white/20 max-w-[calc(100vw-2.5rem)] lg:!hidden">
+    <i class="fas fa-chevron-down mobile-scroll-indicator-icon text-base"></i>
+    <span class="mobile-scroll-indicator-text whitespace-nowrap">Vuốt để xem thêm</span>
+  </div>
+
+<script>
+  // B210 6b: tên lấy từ CRM dài hơn tên Sheet ("Nhân Tướng Trong Đời Sống") → so "bắt đầu bằng"
+  const specialCourses = ["Chánh Kiến 1", "Nhân Tướng", "Rèn Trí Sáng Suốt", "Rèn Tâm Vững Vàng"];
+  const isSpecialCourse = name => specialCourses.some(n => String(name || '').startsWith(n));
+
+  const stripVN = str =>
+    (str || '')
+      .toString()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .replace(/[^\w\s]/g, '')
+      .toLowerCase();
+
+  const VND = n => (n || 0).toLocaleString('vi-VN') + ' vnđ';
+  const parseNum = t => parseInt(String(t).replace(/[^\d]/g, '')) || 0;
+
+  const createModeBadge = mode => {
+    const online = /online|zoom|trực tuyến/i.test(mode);
+    const hybrid = /hybrid|kết hợp/i.test(mode) || /offline và zoom/i.test(mode);
+    let cls, icon, bgColor, textColor;
+    if (online) {
+      cls = 'online';
+      icon = 'fa-video';
+      bgColor = 'bg-blue-50';
+      textColor = 'text-zoom-blue';
+    } else if (hybrid) {
+      cls = 'hybrid';
+      icon = 'fa-people-arrows';
+      bgColor = 'bg-amber-50';
+      textColor = 'text-amber-600';
+    } else {
+      cls = 'offline';
+      icon = 'fa-chalkboard-teacher';
+      bgColor = 'bg-teal/10';
+      textColor = 'text-teal';
+    }
+    return `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium ${bgColor} ${textColor}">
+      <i class="fas ${icon}"></i> ${mode || '?'}
+    </span>`;
+  };
+
+  $.fn.dataTable.ext.type.order['ddmmyyyy-pre'] = d => {
+    if (!d || d.includes('--')) return 0;
+    const [dd, mm, yyyy] = d.split('/') || [];
+    return new Date(yyyy, mm - 1, dd).getTime() || 0;
+  };
+  $.fn.dataTable.ext.type.order['vnd-pre'] = t => parseNum(t);
+
+  $.fn.dataTable.ext.search.push((settings, data, dataIndex, rowData) => {
+    const query = stripVN($('#globalSearch').val().trim().toLowerCase());
+    if (!query) return true;
+    return Object.values(rowData).some(val => {
+      if (typeof val === 'number') {
+        return stripVN(VND(val)).includes(query) || String(val).includes(query);
+      }
+      const text = typeof val === 'string' ? val : String(val);
+      return stripVN($('<div>').html(text).text()).includes(query);
+    });
+  });
+
+  /* ══════════════════════════════════════════════════════════════
+     NGUỒN DỮ LIỆU — B210: lịch đọc thẳng từ CRM, không còn Google Sheet.
+
+     Trang nằm ở repo gnh-lich (GitHub Pages), thư mục crm/ — PO chốt
+     02/12/2026 hướng B. Mã gốc do dev viết ở bke-core-ui/public/lich/
+     (commit a909502a), chép sang đây chỉ đổi chú thích.
+
+     1. API CRM  GET /api/public/schedule  (máy chủ đã lọc sự kiện bật
+        cờ "Hiện trên lịch", chưa kết thúc, không huỷ; cache 5 phút).
+     2. ./du-lieu.json  GitHub Actions (sync-data.yml) chụp API prod
+        định kỳ, chỉ ghi đè khi API trả đủ dữ liệu — dùng khi gọi thẳng
+        API lỗi/chậm (sửa L3).
+
+     Sửa nội dung lịch ở CRM (Đào tạo › Khoá học / Sự kiện, Bán hàng ›
+     Sản phẩm), KHÔNG sửa ở đây. Máy chủ test: lich-test.* hoặc ?api=test.
+     ══════════════════════════════════════════════════════════════ */
+  const PAGE_PARAMS = new URLSearchParams(location.search);
+  // B210 §7.3 — chạy song song: ?soat=1 mở bảng so CRM ↔ Sheet (giữ ?api=test nếu có).
+  if (PAGE_PARAMS.get('soat') === '1') location.replace('soat.html' + location.search);
+  const IS_TEST = PAGE_PARAMS.get('api') === 'test' || /^lich-test\./.test(location.hostname);
+  const CRM_API = IS_TEST
+    ? 'https://api-test.bke.app/api/public/schedule'
+    : 'https://crm-api.gnh.edu.vn/api/public/schedule';
+  const FETCH_TIMEOUT_MS = 5000;
+
+  const DATA_SOURCES = [
+    { name: 'API CRM',      url: () => CRM_API },
+    { name: 'du-lieu.json', url: () => './du-lieu.json' }
+  ];
+
+  /* Bộ chuyển API → bản ghi mà phần vẽ bảng / ô vùng / thẻ đang dùng (phần vẽ KHÔNG đổi).
+     Mọi chữ thoát HTML, link chỉ nhận https:// (sửa L5). Ô vùng theo region máy chủ tính (sửa L4). */
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const safeUrl = u => /^https:\/\/[^\s"'<>]+$/i.test(u || '') ? esc(u) : '';
+  const isoToDmy = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+  const money = n => Number(n).toLocaleString('vi-VN');
+  const withUtm = (u, id) => u ? u + (u.includes('?') ? '&' : '?') + 'utm_source=bke-lich&utm_medium=calendar&utm_content=' + encodeURIComponent(id) : '';
+  // "Hôm nay" theo giờ Việt Nam, dạng yyyy-mm-dd — so với price.earlyUntil (bản chụp du-lieu.json có thể đã cũ).
+  const todayVN = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+
+  function feeFromCrm(p) {
+    if (!p) return 'Liên hệ';
+    if (p.text) return esc(p.text);                       // "Miễn phí", "Liên hệ", "Tùy hỷ"… thay cho số
+    if (p.amount == null) return 'Liên hệ';
+    let amt = p.amount, late = p.lateAmount, until = p.earlyUntil;
+    if (late && until && todayVN() > until) { amt = late; late = null; }   // hết hạn ưu đãi: giá muộn thành giá chính
+    if (!late) return p.from ? 'Từ ' + money(amt) + ' vnđ' : money(amt);
+    return `${p.from ? 'Từ ' : ''}${money(amt)} vnđ<div style="font-size:13px;font-weight:500;color:#475569;margin-top:2px">`
+      + `Ưu đãi đăng ký trước ngày khai giảng · sau đó <s>${money(late)} vnđ</s></div>`;
+  }
+
+  function fromCrm(it) {
+    // region "" = mã sự kiện không có đuôi vùng (vd KVSN thay vì KVSN-HCM; CRM báo ⚠) → ô "Tỉnh khác", hiện địa điểm
+    // rút gọn để không đẩy cột Hình thức ra khỏi bảng; địa chỉ đầy đủ nằm ở thẻ chi tiết (📍).
+    const full = String(it.location || '').trim();
+    const loc = it.region !== '' ? it.regionLabel
+      : !full ? 'Chưa rõ khu vực' : full.length > 40 ? full.slice(0, 38).trimEnd() + '…' : full;
+    return {
+      id: esc(it.id),
+      start_date: isoToDmy(it.openDate),
+      end_date: isoToDmy(it.endDate),
+      speaker: esc(it.speaker),
+      course: esc(it.title),
+      location: esc(loc),
+      learning_mode: it.mode === 'online' ? 'Zoom' : it.mode === 'hybrid' ? 'Offline và Zoom' : 'Offline',
+      categories: esc(it.programGroup),
+      tuition: feeFromCrm(it.price),
+      href: safeUrl(withUtm(it.detailUrl, it.id)),
+      register_href: safeUrl(withUtm(it.registerUrl, it.id)),
+      thumbnail: safeUrl(it.imageUrl),
+      description: esc(it.summary) + (it.mode !== 'online' && full
+        ? (it.summary ? '\n' : '') + '📍 ' + esc(full) : ''),
+      region: it.region || ''
+    };
+  }
+
+  async function fetchSource(src) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+    try {
+      const res = await fetch(src.url(), { cache: 'no-store', signal: ctrl.signal });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const body = await res.json();
+      if (!body || !body.data || !Array.isArray(body.data.items)) throw new Error('sai định dạng');
+      return body.data;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // Thử lần lượt từng nguồn, nguồn nào có sự kiện thì dùng; ghi lại giờ máy chủ dựng dữ liệu.
+  async function loadRawData() {
+    for (const src of DATA_SOURCES) {
+      try {
+        const data = await fetchSource(src);
+        if (data.items.length) {
+          console.info(`[dữ liệu] nguồn: ${src.name} — ${data.items.length} sự kiện, dựng lúc ${data.generatedAt}`);
+          showGeneratedAt(data.generatedAt, src.name);
+          return data.items.map(fromCrm);
+        }
+        console.warn(`[dữ liệu] ${src.name} rỗng, thử nguồn kế tiếp`);
+      } catch (err) {
+        console.warn(`[dữ liệu] ${src.name} lỗi (${err.message}), thử nguồn kế tiếp`);
+      }
+    }
+    return [];
+  }
+
+  // "Cập nhật lúc HH:mm dd/mm" lấy từ generatedAt của máy chủ (sửa L3: thấy ngay khi đang xem bản chụp cũ).
+  function showGeneratedAt(iso, sourceName) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
+    const el = document.getElementById('lichCapNhat');
+    if (!m || !el) return;
+    el.textContent = `Cập nhật lúc ${m[4]}:${m[5]} ${m[3]}/${m[2]}` + (sourceName === 'du-lieu.json' ? ' (bản lưu)' : '');
+  }
+
+  async function getData() {
+    const rawData = await loadRawData();
+
+    return rawData
+      .filter(x => x.course)   // B210: dòng thiếu diễn giả vẫn hiện (CRM báo ⚠ cho người nhập), không lặng lẽ giấu
+      .map(x => {
+        let processedFee;
+        const tuitionStr = String(x.tuition || '').trim();
+        if (!tuitionStr) {
+          processedFee = "--";
+        } else if (/[a-zA-Z]/i.test(tuitionStr)) {
+          processedFee = tuitionStr;
+        } else {
+          processedFee = parseNum(tuitionStr);
+        }
+        const endDate = x.end_date;   // B210: API luôn có ngày kết thúc
+        return {
+          start: x.start_date || '--/--/----',
+          end: endDate || '--/--/----',
+          speaker: x.speaker,
+          course: x.course,
+          loc: x.location || 'N/A',
+          mode: x.learning_mode || 'N/A',
+          fee: processedFee,
+          href: x.href || '#',
+          // Sheet có cột "Đăng ký (link)" riêng; chưa điền thì dùng link chi tiết
+          registerHref: x.register_href || x.href || '#',
+          thumbnail: x.thumbnail || '',
+          description: x.description || '',
+          categories: x.categories || '',
+          region: x.region || ''
+        };
+      });
+  }
+
+  function fillCards(data) {
+    const container = $('#mobileCardContainer').empty();
+    if (!data || !data.length) {
+      container.html('<p class="text-center p-6 text-gray-500">Không tìm thấy khóa học phù hợp.</p>');
+      return;
+    }
+    
+    const sortedData = [...data].sort((a, b) => {
+      const parseDate = (dateStr) => {
+        if (!dateStr || dateStr.includes('--')) return new Date(0);
+        const [dd, mm, yyyy] = dateStr.split('/');
+        return new Date(yyyy, mm - 1, dd);
+      };
+      return parseDate(a.start).getTime() - parseDate(b.start).getTime();
+    });
+    
+    const getModeBadgeClass = mode => {
+      const online = /online|zoom|trực tuyến/i.test(mode);
+      const hybrid = /hybrid|kết hợp/i.test(mode) || /offline và zoom/i.test(mode);
+      return online ? 'bg-blue-50 text-zoom-blue' : hybrid ? 'bg-amber-50 text-amber-600' : 'bg-teal/10 text-teal';
+    };
+    
+    const getModeIcon = mode => {
+      const online = /online|zoom|trực tuyến/i.test(mode);
+      const hybrid = /hybrid|kết hợp/i.test(mode) || /offline và zoom/i.test(mode);
+      return online ? 'fa-video' : hybrid ? 'fa-people-arrows' : 'fa-chalkboard-teacher';
+    };
+    
+    container.html(sortedData.map(c => {
+      const isSpecial = isSpecialCourse(c.course);
+      const specialClass = isSpecial ? 'text-red-600 font-bold' : '';
+
+      const formatDM = d => {
+        if (!d || d.includes('--')) return '??/??';
+        const [dd, mm] = d.split('/');
+        return `${dd}/${mm}`;
+      };
+      
+      const dateDisplay = c.start === c.end ? formatDM(c.start) : `${formatDM(c.start)} - ${formatDM(c.end)}`;
+
+      return `
+      <article class="border border-gray-200 rounded-xl shadow-md overflow-hidden bg-white transition-transform hover:-translate-y-0.5 hover:shadow-lg">
+        <div class="relative w-full h-0 pb-[56.9%] overflow-hidden bg-gradient-to-r from-primary to-purple-600">
+          ${c.thumbnail ? 
+            `<img src="${c.thumbnail}" alt="${c.course}" class="absolute top-0 left-0 w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+             <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-primary to-purple-600 flex items-center justify-center text-white font-semibold text-lg text-center p-4" style="display:none;">${c.course}</div>` : 
+            `<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-primary to-purple-600 flex items-center justify-center text-white font-semibold text-lg text-center p-4">${c.course}</div>`
+          }
+        </div>
+        
+        <div class="p-5 pt-0">
+          <h3 class="text-gray-900 text-lg font-semibold my-4 leading-snug ${specialClass}">${c.course}</h3>
+        </div>
+        
+        <div class="px-5 pb-5">
+          <div class="flex items-center gap-4 mb-4 flex-wrap">
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium uppercase ${getModeBadgeClass(c.mode)}">
+              <i class="fas ${getModeIcon(c.mode)}"></i>
+              ${c.mode}
+            </span>
+          </div>
+          
+          <div class="grid gap-3 mb-5">
+            <div class="flex items-center gap-2 text-gray-600 text-sm">
+              <i class="fas fa-user text-primary w-4 text-center"></i>
+              <span class="text-gray-900 font-medium">${c.speaker}</span>
+            </div>
+            <div class="flex items-center gap-2 text-gray-600 text-sm">
+              <i class="fas fa-calendar text-primary w-4 text-center"></i>
+              <span class="text-gray-900 font-medium">${dateDisplay}</span>
+            </div>
+            <div class="flex items-center gap-2 text-gray-600 text-sm">
+              <i class="fas fa-map-marker-alt text-primary w-4 text-center"></i>
+              <span class="text-gray-900 font-medium">${c.loc}</span>
+            </div>
+            ${c.categories ? `
+            <div class="flex items-center gap-2 text-gray-600 text-sm">
+              <i class="fas fa-tag text-primary w-4 text-center"></i>
+              <span class="text-gray-900 font-medium">${c.categories}</span>
+            </div>` : ''}
+          </div>
+          
+          <div class="text-xl font-bold text-red-600 mb-4">${typeof c.fee === 'string' ? c.fee : VND(c.fee)}</div>
+          
+          ${c.description ? `<div class="text-gray-600 text-sm leading-relaxed mb-5 break-words">${c.description.replace(/\n/g, '<br>')}</div>` : ''}
+        </div>
+        
+        <div class="px-5 pb-5 flex gap-3">
+          <a href="${c.registerHref || c.href}" target="_blank" class="flex-1 bg-green-600 text-white px-4 py-3 rounded-lg font-semibold transition-all hover:bg-green-700 hover:-translate-y-0.5 text-center text-sm">Đăng ký ngay</a>
+          <a href="${c.href}" target="_blank" class="bg-transparent text-primary px-4 py-3 border border-primary rounded-lg font-medium transition-all hover:bg-primary hover:text-white text-sm">Chi tiết</a>
+        </div>
+      </article>`}).join(''));
+
+    if (window.updateMobileScrollIndicator) {
+      setTimeout(window.updateMobileScrollIndicator, 100);
+    }
+  }
+
+  const debounce = (fn, ms = 250) => {
+    let id;
+    return (...args) => {
+      clearTimeout(id);
+      id = setTimeout(() => fn.apply(this, args), ms);
+    };
+  };
+
+  function renderHighlights(courseData){
+    const container = $('#desktopHighlights').empty();
+    if($(window).width()<1200) return;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const parseDate = (d)=>{ if(!d||d.includes('--')) return null; const [dd,mm,yy]=d.split('/'); return new Date(yy,mm-1,dd); };
+
+    const groups = [
+      {id:'hcm',label:'Tại Hồ Chí Minh', bg:'bg-[#FFFBEC]', text:'text-navy', match: c=>c.region==='hcm'},
+      {id:'hn', label:'Tại Hà Nội', bg:'bg-[#E3FFFF]', text:'text-[#398398]', match: c=>c.region==='hn'},
+      {id:'other',label:'Tỉnh/Thành Phố Khác', bg:'bg-[#FFEBFC]', text:'text-navy', match: c=>c.region==='tinh'||c.region===''},
+      {id:'online',label:'Trực Tuyến Qua Zoom', bg:'bg-blue-500', text:'text-white', match: c=>c.region==='online'}
+    ];
+
+    let htmls = [];
+    groups.forEach(g=>{
+      const list = courseData
+        .filter(c=>g.match(c))
+        .sort((a,b)=>parseDate(a.start)-parseDate(b.start));
+
+      const formatDM = d=>{const [dd,mm] = d.split('/'); return `${dd}/${mm}`};
+      
+      if (g.id === 'other') {
+        const itemsWithLocation = list.map(c => {
+          const specialClass = isSpecialCourse(c.course) ? 'text-red-600 font-bold' : '';
+          const dateDisplay = c.start === c.end ? formatDM(c.start) : `${formatDM(c.start)} – ${formatDM(c.end)}`;
+          return `<li class="flex justify-between items-baseline gap-2">
+            <div class="flex-1">
+              <a href="${c.href}" target="_blank" class="${g.text} no-underline transition-opacity hover:opacity-70 text-[15px] ${specialClass}">${c.course}</a>
+              <span class="${g.text === 'text-white' ? 'text-white/80' : g.text} ml-1.5 text-[15px]">(${c.loc})</span>
+            </div>
+            <span class="${g.text} whitespace-nowrap text-[15px]">${dateDisplay}</span>
+          </li>`;
+        }).join('');
+        htmls.push(`
+          <article id="tile-${g.id}" class="${g.bg} ${g.text} rounded-xl p-6 shadow-md relative overflow-hidden">
+            <h3 class="text-lg font-bold m-0 mb-3 text-center leading-snug">${g.label}</h3>
+            <div class="tile-divider"></div>
+            <ul class="list-none m-0 pt-2 text-sm leading-normal max-h-[180px] overflow-auto space-y-2">${itemsWithLocation || '<li>Đang cập nhật…</li>'}</ul>
+          </article>`);
+      } else {
+        const items = list.map(c => {
+          const specialClass = isSpecialCourse(c.course) ? (g.id === 'online' ? 'text-white font-bold' : 'text-red-600 font-bold') : '';
+          const dateDisplay = c.start === c.end ? formatDM(c.start) : `${formatDM(c.start)} – ${formatDM(c.end)}`;
+          return `<li class="flex justify-between items-baseline gap-2">
+            <a href="${c.href}" target="_blank" class="flex-1 ${g.text} no-underline transition-opacity hover:opacity-70 break-words text-[15px] ${specialClass}">${c.course}</a>
+            <span class="${g.text} whitespace-nowrap text-[15px]">${dateDisplay}</span>
+          </li>`;
+        }).join('');
+        htmls.push(`
+          <article id="tile-${g.id}" class="${g.bg} ${g.text} rounded-xl p-6 shadow-md relative overflow-hidden">
+            <h3 class="text-lg font-bold m-0 mb-3 text-center leading-snug">${g.label}</h3>
+            <div class="tile-divider"></div>
+            <ul class="list-none m-0 pt-2 text-sm leading-normal max-h-[180px] overflow-auto space-y-2">${items || '<li>Đang cập nhật…</li>'}</ul>
+          </article>`);
+      }
+    });
+    container.html(htmls.join(''));
+  }
+
+  $(async () => {
+    const allCourseData = await getData();
+    
+    $('.intro-action-btn').on('click', function() {
+      window.open('https://bke.edu.vn/huongdanghidanh', '_blank');
+    });
+
+    $('.intro-action-btn-share').on('click', function() {
+      window.open('https://bke.edu.vn/chiasecongdong/', '_blank');
+    });
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const parseDateForFilter = (dateStr) => {
+        if (!dateStr || dateStr.includes('--')) return null;
+        const [dd, mm, yyyy] = dateStr.split('/');
+        return new Date(yyyy, mm - 1, dd);
+    };
+    const courseData = allCourseData.filter(course => {
+      // B210: API đã lọc; chốt này chỉ để bản chụp du-lieu.json dùng khi API lỗi không hiện sự kiện đã kết thúc.
+      const endDate = parseDateForFilter(course.end);
+      return endDate ? endDate.getTime() >= today.getTime() : true;
+    });
+
+    fillCards(courseData);
+    renderHighlights(courseData);
+    renderMobileCarousel(courseData); 
+    initMobileScrollIndicator();
+
+    const dt = $('#courses').DataTable({
+      data: courseData,
+      columns: [
+        { data: 'course' },
+        { data: 'speaker' },
+        { data: null },
+        { data: 'loc' },
+        { data: 'mode' },
+        { data: 'start', visible: false },
+        { data: 'end', visible: false }
+      ],
+      columnDefs: [
+        {
+          targets: 2,
+          orderData: [5],
+          render: function (data, type, row) {
+            const formatDM = d => {
+              if (!d || d.includes('--')) return '??/??';
+              const [dd, mm] = d.split('/');
+              return `${dd}/${mm}`;
+            };
+            return row.start === row.end ? formatDM(row.start) : `${formatDM(row.start)} - ${formatDM(row.end)}`;
+          }
+        },
+        { type: 'ddmmyyyy', targets: [5] },
+        {
+          targets: 3,
+          render: (data) => `${data} ${/^\+?\d/.test(data.trim()) ? `<a href="tel:${data.trim()}" class="text-primary ml-2 no-underline" title="Gọi điện"><i class="fas fa-phone"></i></a>` : ''}`
+        },
+        { targets: 4, render: (d) => createModeBadge(d) }
+      ],
+      createdRow: (row, data) => {
+        $(row).attr('data-href', data.href);
+        if (isSpecialCourse(data.course)) {
+          $('td:eq(0)', row).addClass('text-red-600 font-bold');
+        }
+      },
+      order: [[2, 'asc']],
+      pageLength: -1,
+      lengthMenu: [],
+      dom: 'rt',
+      info: false,
+      paging: false,
+      autoWidth: false,
+      initComplete: function() {
+        const isDesktop = window.innerWidth > 1200;
+        const topValue = isDesktop ? '0px' : '80px';
+        $('#courses thead th').css('top', topValue);
+      },
+      drawCallback: function() {
+        const isDesktop = window.innerWidth > 1200;
+        const topValue = isDesktop ? '0px' : '80px';
+        $('#courses thead th').css('top', topValue);
+      }
+    });
+
+    $('#globalSearch').on('input', debounce(function () {
+      dt.search('').draw();
+    }));
+
+    $(window).on('resize', debounce(function() {
+    const isDesktop = window.innerWidth > 1200;
+    const topValue = isDesktop ? '0px' : '80px';
+    $('#courses thead th').css('top', topValue);
+    $('.dataTables_scrollHead').css('top', topValue);
+    
+    // Re-render carousel on orientation change
+    if (!isDesktop) {
+        renderMobileCarousel(dt.rows({ search: 'applied' }).data().toArray());
+    }
+    }, 250));
+
+    dt.on('draw.dt', () => {
+      fillCards(dt.rows({ search: 'applied' }).data().toArray());
+       renderMobileCarousel(dt.rows({ search: 'applied' }).data().toArray());
+      if (window.updateMobileScrollIndicator) {
+        setTimeout(window.updateMobileScrollIndicator, 100);
+      }
+    });
+
+    $('#courses tbody').on('click', 'tr', function (e) {
+      if ($(e.target).closest('a').length) return;
+      const href = $(this).data('href');
+      if (href && href !== '#') window.open(href, '_blank');
+    });
+
+    function initMobileScrollIndicator() {
+      const $indicator = $('#mobileScrollIndicator');
+      const $mobileContainer = $('#mobileCardContainer');
+      let isIndicatorVisible = false;
+      let hideTimeout;
+
+      function isMobileView() {
+        return window.innerWidth <= 1200;
+      }
+
+      function hasScrollableContent() {
+        return document.documentElement.scrollHeight > window.innerHeight + 100;
+      }
+
+      function isNearBottom() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+        const distanceFromBottom = documentHeight - (scrollTop + windowHeight);
+        return distanceFromBottom <= 150;
+      }
+
+      function showIndicator() {
+        if (isIndicatorVisible) return;
+        $indicator.removeClass('hiding').addClass('visible');
+        isIndicatorVisible = true;
+        if (hideTimeout) {
+          clearTimeout(hideTimeout);
+          hideTimeout = null;
+        }
+      }
+
+      function hideIndicator() {
+        if (!isIndicatorVisible) return;
+        $indicator.removeClass('visible').addClass('hiding');
+        isIndicatorVisible = false;
+        hideTimeout = setTimeout(() => {
+          $indicator.removeClass('hiding');
+        }, 300);
+      }
+
+      function updateIndicatorVisibility() {
+        if (!isMobileView()) {
+          hideIndicator();
+          return;
+        }
+        if (hasScrollableContent() && !isNearBottom() && $mobileContainer.children().length > 0) {
+          showIndicator();
+        } else {
+          hideIndicator();
+        }
+      }
+
+      let scrollTimeout;
+      function throttledScrollHandler() {
+        if (scrollTimeout) return;
+        scrollTimeout = setTimeout(() => {
+          updateIndicatorVisibility();
+          scrollTimeout = null;
+        }, 16);
+      }
+
+      $(window).on('scroll', throttledScrollHandler);
+      $(window).on('resize', debounce(updateIndicatorVisibility, 250));
+      updateIndicatorVisibility();
+      window.updateMobileScrollIndicator = updateIndicatorVisibility;
+    }
+  });
+  function renderMobileCarousel(courseData) {
+  const container = $('#carouselTrack').empty();
+  const dotsContainer = $('#carouselDots').empty();
+  
+  if ($(window).width() >= 1200) return;
+
+  const groups = [
+    {id:'hcm', label:'Tại Hồ Chí Minh', bg:'bg-[#FFFBEC]', text:'text-navy', match: c=>c.region==='hcm'},
+    {id:'hn', label:'Tại Hà Nội', bg:'bg-[#E3FFFF]', text:'text-[#398398]', match: c=>c.region==='hn'},
+    {id:'other', label:'Tỉnh/Thành Phố Khác', bg:'bg-[#FFEBFC]', text:'text-navy', match: c=>c.region==='tinh'||c.region===''},
+    {id:'online', label:'Trực Tuyến Qua Zoom', bg:'bg-blue-500', text:'text-white', match: c=>c.region==='online'}
+  ];
+
+  const formatDM = d => {
+    if (!d || d.includes('--')) return '??/??';
+    const [dd, mm] = d.split('/');
+    return `${dd}/${mm}`;
+  };
+
+  const parseDate = (d) => {
+    if (!d || d.includes('--')) return null;
+    const [dd, mm, yy] = d.split('/');
+    return new Date(yy, mm - 1, dd);
+  };
+
+  groups.forEach((g, index) => {
+    const list = courseData
+      .filter(c => g.match(c))
+      .sort((a, b) => parseDate(a.start) - parseDate(b.start));
+
+    let items = '';
+    if (g.id === 'other') {
+      items = list.map(c => {
+        const specialClass = isSpecialCourse(c.course) ? 'text-red-600 font-bold' : '';
+        const dateDisplay = c.start === c.end ? formatDM(c.start) : `${formatDM(c.start)} – ${formatDM(c.end)}`;
+        return `<li>
+          <div class="flex-1">
+            <a href="${c.href}" target="_blank" class="${g.text} no-underline transition-opacity active:opacity-70 text-[15px] ${specialClass}">${c.course}</a>
+            <span class="${g.text === 'text-white' ? 'text-white/80' : g.text} ml-1.5 text-[15px]">(${c.loc})</span>
+          </div>
+          <span class="${g.text} whitespace-nowrap text-[15px]">${dateDisplay}</span>
+        </li>`;
+      }).join('');
+    } else {
+      items = list.map(c => {
+        const specialClass = isSpecialCourse(c.course) ? (g.id === 'online' ? 'text-white font-bold' : 'text-red-600 font-bold') : '';
+        const dateDisplay = c.start === c.end ? formatDM(c.start) : `${formatDM(c.start)} – ${formatDM(c.end)}`;
+        return `<li>
+          <a href="${c.href}" target="_blank" class="flex-1 ${g.text} no-underline transition-opacity active:opacity-70 break-words text-[15px] ${specialClass}">${c.course}</a>
+          <span class="${g.text} whitespace-nowrap text-[15px]">${dateDisplay}</span>
+        </li>`;
+      }).join('');
+    }
+
+    const tile = `
+      <div class="carousel-tile ${g.bg} ${g.text} rounded-xl shadow-md">
+        <h3>${g.label}</h3>
+        <div class="tile-divider"></div>
+        <ul>${items || '<li>Đang cập nhật…</li>'}</ul>
+      </div>`;
+    
+    container.append(tile);
+    dotsContainer.append(`<div class="carousel-dot ${index === 0 ? 'active' : ''}" data-index="${index}"></div>`);
+  });
+
+  initCarousel();
+}
+function initCarousel() {
+  let currentIndex = 0;
+  const track = $('#carouselTrack');
+  const slides = track.children();
+  const totalSlides = slides.length;
+  const prevBtn = $('#carouselPrev');
+  const nextBtn = $('#carouselNext');
+  const dots = $('.carousel-dot');
+  
+  let startX = 0;
+  let currentX = 0;
+  let isDragging = false;
+
+  function updateCarousel(animate = true) {
+    const offset = -currentIndex * 100;
+    if (animate) {
+      track.css('transition', 'transform 0.5s ease-out');
+    } else {
+      track.css('transition', 'none');
+    }
+    track.css('transform', `translateX(${offset}%)`);
+    
+    // Update dots
+    dots.removeClass('active');
+    dots.eq(currentIndex).addClass('active');
+    
+    // Update buttons
+    prevBtn.prop('disabled', currentIndex === 0);
+    nextBtn.prop('disabled', currentIndex === totalSlides - 1);
+  }
+
+  function goToSlide(index) {
+    currentIndex = Math.max(0, Math.min(index, totalSlides - 1));
+    updateCarousel();
+  }
+
+  // Button handlers
+  prevBtn.on('click', () => goToSlide(currentIndex - 1));
+  nextBtn.on('click', () => goToSlide(currentIndex + 1));
+  
+  // Dot handlers
+  dots.on('click', function() {
+    goToSlide($(this).data('index'));
+  });
+
+  // Touch/swipe handlers
+  track.on('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+    track.css('transition', 'none');
+  });
+
+  track.on('touchmove', (e) => {
+    if (!isDragging) return;
+    currentX = e.touches[0].clientX;
+    const diff = currentX - startX;
+    const offset = -currentIndex * 100 + (diff / track.width()) * 100;
+    track.css('transform', `translateX(${offset}%)`);
+  });
+
+  track.on('touchend', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    const diff = currentX - startX;
+    
+    if (Math.abs(diff) > 50) {
+      if (diff > 0 && currentIndex > 0) {
+        goToSlide(currentIndex - 1);
+      } else if (diff < 0 && currentIndex < totalSlides - 1) {
+        goToSlide(currentIndex + 1);
+      } else {
+        updateCarousel();
+      }
+    } else {
+      updateCarousel();
+    }
+  });
+
+  // Auto-slide every 5 seconds
+  let autoSlideInterval = setInterval(() => {
+    if (currentIndex < totalSlides - 1) {
+      goToSlide(currentIndex + 1);
+    } else {
+      goToSlide(0);
+    }
+  }, 5000);
+
+  // Pause auto-slide on interaction
+// Pause auto-slide only when swiping (not when clicking links)
+track.on('touchstart mousedown', (e) => {
+  // Chỉ pause nếu không phải click vào link hoặc button
+  if (!$(e.target).closest('a, button').length) {
+    clearInterval(autoSlideInterval);
+  }
+});
+
+track.on('touchend mouseup', (e) => {
+  // Chỉ restart nếu đã thực sự swipe (không phải click vào link)
+  if (!$(e.target).closest('a, button').length) {
+    clearInterval(autoSlideInterval);
+    autoSlideInterval = setInterval(() => {
+      if (currentIndex < totalSlides - 1) {
+        goToSlide(currentIndex + 1);
+      } else {
+        goToSlide(0);
+      }
+    }, 5000);
+  }
+});
+  updateCarousel(false);
+}
+</script>
+</body>
+</html>
