@@ -1,32 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-05T19:37:22+07:00",
+    "generatedAt": "2026-12-06T03:54:32+07:00",
     "items": [
-      {
-        "id": "CL_f52010d6",
-        "title": "Nhân Tướng Trong Đời Sống",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "offline",
-        "region": "hn",
-        "regionLabel": "Hà Nội",
-        "location": "BKE HN",
-        "mapLink": "https://maps.app.goo.gl/7wwyf19ddTQqjK4u5",
-        "openDate": "2026-12-05",
-        "endDate": "2026-12-06",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 5900000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_e31ab853",
         "title": "Khai Vấn Sự Nghiệp",
