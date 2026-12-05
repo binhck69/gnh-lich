@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-04T12:34:34+07:00",
+    "generatedAt": "2026-12-05T19:37:22+07:00",
     "items": [
       {
         "id": "CL_f52010d6",
@@ -69,6 +69,30 @@
         "registerUrl": "",
         "price": {
           "text": "Miễn phí",
+          "amount": null,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
+        "id": "CL_bc338531",
+        "title": "Talkshow -Lắng Nghe Để Thương, Thấu Hiểu Để Gần",
+        "programGroup": "Lớp học Gieo duyên cộng đồng",
+        "speaker": "Coach Uyển Nhiên",
+        "summary": "",
+        "mode": "online",
+        "region": "online",
+        "regionLabel": "Zoom",
+        "location": "",
+        "mapLink": "",
+        "openDate": "2026-12-10",
+        "endDate": "2026-12-10",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "Liên hệ",
           "amount": null,
           "from": false,
           "lateAmount": null,
