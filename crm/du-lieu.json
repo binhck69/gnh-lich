@@ -1,32 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-06T03:54:32+07:00",
+    "generatedAt": "2026-12-07T02:15:22+07:00",
     "items": [
-      {
-        "id": "CL_e31ab853",
-        "title": "Khai Vấn Sự Nghiệp",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "offline",
-        "region": "",
-        "regionLabel": "",
-        "location": "Trường Tiểu Học, THCS và THPT Việt Mỹ VASS - 242 Cộng Hòa, Bảy Hiền, TP HCM",
-        "mapLink": "https://maps.app.goo.gl/ZwQYh22Aovzr7Sjy6",
-        "openDate": "2026-12-06",
-        "endDate": "2026-12-06",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 890000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_2514c498",
         "title": "Talkshow - Ngôn Từ Chạm Tâm - Coach Kha",
@@ -53,7 +29,7 @@
       },
       {
         "id": "CL_bc338531",
-        "title": "Talkshow -Lắng Nghe Để Thương, Thấu Hiểu Để Gần",
+        "title": "Talkshow - Gỡ Rối Cuối Năm",
         "programGroup": "Lớp học Gieo duyên cộng đồng",
         "speaker": "Coach Uyển Nhiên",
         "summary": "",
