@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-07T02:15:22+07:00",
+    "generatedAt": "2026-12-08T17:52:55+07:00",
     "items": [
       {
         "id": "CL_2514c498",
@@ -44,7 +44,7 @@
         "detailUrl": "",
         "registerUrl": "",
         "price": {
-          "text": "Liên hệ",
+          "text": "Miễn phí",
           "amount": null,
           "from": false,
           "lateAmount": null,
@@ -214,6 +214,30 @@
         "price": {
           "text": "",
           "amount": 390000,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
+        "id": "CL_1559bdb4",
+        "title": "Nhân Tướng Online",
+        "programGroup": "",
+        "speaker": "",
+        "summary": "",
+        "mode": "online",
+        "region": "online",
+        "regionLabel": "Zoom",
+        "location": "",
+        "mapLink": "",
+        "openDate": "2026-12-28",
+        "endDate": "2027-01-15",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "",
+          "amount": 499000,
           "from": false,
           "lateAmount": null,
           "earlyUntil": ""
