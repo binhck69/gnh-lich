@@ -1,32 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-08T17:52:55+07:00",
+    "generatedAt": "2026-12-09T05:21:41+07:00",
     "items": [
-      {
-        "id": "CL_2514c498",
-        "title": "Talkshow - Ngôn Từ Chạm Tâm - Coach Kha",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "online",
-        "region": "online",
-        "regionLabel": "Zoom",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2026-12-08",
-        "endDate": "2026-12-08",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "Miễn phí",
-          "amount": null,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_bc338531",
         "title": "Talkshow - Gỡ Rối Cuối Năm",
