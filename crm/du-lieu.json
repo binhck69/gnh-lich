@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-09T05:21:41+07:00",
+    "generatedAt": "2026-12-10T05:24:35+07:00",
     "items": [
       {
         "id": "CL_bc338531",
@@ -406,6 +406,30 @@
         "price": {
           "text": "",
           "amount": 2500000,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
+        "id": "CL_8bd99abf",
+        "title": "Nhân Tướng Trong Đời Sống",
+        "programGroup": "",
+        "speaker": "",
+        "summary": "",
+        "mode": "offline",
+        "region": "hn",
+        "regionLabel": "Hà Nội",
+        "location": "BKE HN",
+        "mapLink": "https://maps.app.goo.gl/7wwyf19ddTQqjK4u5",
+        "openDate": "2027-02-27",
+        "endDate": "2027-02-28",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "",
+          "amount": 5900000,
           "from": false,
           "lateAmount": null,
           "earlyUntil": ""
