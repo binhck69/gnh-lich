@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-10T05:24:35+07:00",
+    "generatedAt": "2026-12-10T17:49:16+07:00",
     "items": [
       {
         "id": "CL_bc338531",
@@ -478,6 +478,30 @@
         "price": {
           "text": "",
           "amount": 3200000,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
+        "id": "CL_ffd4e777",
+        "title": "Giải Mã Bản Đồ Cuộc Đời",
+        "programGroup": "",
+        "speaker": "",
+        "summary": "",
+        "mode": "online",
+        "region": "online",
+        "regionLabel": "Zoom",
+        "location": "",
+        "mapLink": "",
+        "openDate": "2027-03-15",
+        "endDate": "2027-04-30",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "",
+          "amount": 4990000,
           "from": false,
           "lateAmount": null,
           "earlyUntil": ""
