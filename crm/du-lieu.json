@@ -1,32 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-10T17:49:16+07:00",
+    "generatedAt": "2026-12-11T11:22:42+07:00",
     "items": [
-      {
-        "id": "CL_bc338531",
-        "title": "Talkshow - Gỡ Rối Cuối Năm",
-        "programGroup": "Lớp học Gieo duyên cộng đồng",
-        "speaker": "Coach Uyển Nhiên",
-        "summary": "",
-        "mode": "online",
-        "region": "online",
-        "regionLabel": "Zoom",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2026-12-10",
-        "endDate": "2026-12-10",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "Miễn phí",
-          "amount": null,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_1be5d722",
         "title": "Bí Quyết Xây Dựng Đội Ngũ",
