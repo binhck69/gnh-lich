@@ -2638,5 +2638,20 @@
     "thumbnail": "https://w.ladicdn.com/s289x164/5e8449c2481e7d0f79868b5d/banner-01-20220214044916.jpg",
     "description": "Giúp bạn soi mình, hiểu mình và sửa mình. Giúp bạn nhìn người, hiểu người & giúp người",
     "register_href": ""
+  },
+  {
+    "id": "JvKqA9Vm",
+    "start_date": "23/01/2027",
+    "end_date": "24/01/2027",
+    "speaker": "Thầy Trần Việt Quân",
+    "course": "Xây Dựng Đội Ngũ",
+    "location": "Hồ Chí Minh",
+    "learning_mode": "Offline",
+    "categories": "Hành trình Doanh nghiệp",
+    "tuition": "4.800.000",
+    "href": "https://bke.edu.vn/team",
+    "thumbnail": "https://w.ladicdn.com/s292x164/5e8449c2481e7d0f79868b5d/team-20241016055944-_2iwu.png",
+    "description": "Một DN mạnh không cần những con người rời rạc. Một doanh nghiệp mạnh cần một đội ngũ mạnh & gắn kết",
+    "register_href": ""
   }
 ]

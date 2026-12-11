@@ -1,56 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-11T11:22:42+07:00",
+    "generatedAt": "2026-12-12T04:25:39+07:00",
     "items": [
-      {
-        "id": "CL_1be5d722",
-        "title": "Bí Quyết Xây Dựng Đội Ngũ",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "offline",
-        "region": "hn",
-        "regionLabel": "Hà Nội",
-        "location": "BKE HN",
-        "mapLink": "",
-        "openDate": "2026-12-11",
-        "endDate": "2026-12-12",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 4800000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
-      {
-        "id": "CL_f5a6145a",
-        "title": "Rèn Tâm Vững Vàng",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "online",
-        "region": "online",
-        "regionLabel": "Zoom",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2026-12-11",
-        "endDate": "2027-01-31",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 6900000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_53b463cf",
         "title": "La Bàn Sự Nghiệp",
