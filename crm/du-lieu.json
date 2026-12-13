@@ -1,32 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-12T04:25:39+07:00",
+    "generatedAt": "2026-12-13T10:18:19+07:00",
     "items": [
-      {
-        "id": "CL_53b463cf",
-        "title": "La Bàn Sự Nghiệp",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "online",
-        "region": "online",
-        "regionLabel": "Zoom",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2026-12-12",
-        "endDate": "2026-12-20",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "https://bke.edu.vn/la-ban-su-nghiep/",
-        "price": {
-          "text": "Liên hệ",
-          "amount": null,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_c267f12e",
         "title": "Khai Vấn 3 Gốc",
