@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-13T10:18:19+07:00",
+    "generatedAt": "2026-12-14T15:17:17+07:00",
     "items": [
       {
         "id": "CL_c267f12e",
@@ -124,7 +124,7 @@
         }
       },
       {
-        "id": "CL_db7eaee7",
+        "id": "CL_663b7263",
         "title": "Bí Mật Tình Yêu Hôn Nhân Bền Vững",
         "programGroup": "",
         "speaker": "",
@@ -214,6 +214,30 @@
         "price": {
           "text": "",
           "amount": 1900000,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
+        "id": "CL_f6bc747e",
+        "title": "Nghệ Thuật Lãnh Đạo Á Đông",
+        "programGroup": "",
+        "speaker": "",
+        "summary": "",
+        "mode": "offline",
+        "region": "hcm",
+        "regionLabel": "Hồ Chí Minh",
+        "location": "Trường Tiểu Học, THCS và THPT Việt Mỹ VASS - 242 Cộng Hòa, Bảy Hiền, TP HCM",
+        "mapLink": "",
+        "openDate": "2027-01-13",
+        "endDate": "2027-01-13",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "",
+          "amount": 499000,
           "from": false,
           "lateAmount": null,
           "earlyUntil": ""
