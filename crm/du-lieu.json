@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-14T15:17:17+07:00",
+    "generatedAt": "2026-12-16T19:53:11+07:00",
     "items": [
       {
         "id": "CL_c267f12e",
@@ -172,6 +172,54 @@
         }
       },
       {
+        "id": "CL_2735ffc1",
+        "title": "Thấu Hiểu Nhân Tâm",
+        "programGroup": "",
+        "speaker": "",
+        "summary": "",
+        "mode": "online",
+        "region": "online",
+        "regionLabel": "Zoom",
+        "location": "",
+        "mapLink": "",
+        "openDate": "2027-01-05",
+        "endDate": "2027-01-07",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "",
+          "amount": 299000,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
+        "id": "CL_1494eadc",
+        "title": "MBTI",
+        "programGroup": "",
+        "speaker": "",
+        "summary": "",
+        "mode": "offline",
+        "region": "hn",
+        "regionLabel": "Hà Nội",
+        "location": "",
+        "mapLink": "",
+        "openDate": "2027-01-07",
+        "endDate": "2027-01-07",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "",
+          "amount": 900000,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
         "id": "CL_f43bc9dc",
         "title": "Dạy Con Trưởng Thành Từ 3 Gốc",
         "programGroup": "",
@@ -238,6 +286,30 @@
         "price": {
           "text": "",
           "amount": 499000,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
+        "id": "CL_6e27cc15",
+        "title": "MBTI",
+        "programGroup": "",
+        "speaker": "",
+        "summary": "",
+        "mode": "offline",
+        "region": "hcm",
+        "regionLabel": "Hồ Chí Minh",
+        "location": "",
+        "mapLink": "",
+        "openDate": "2027-01-14",
+        "endDate": "2027-01-14",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "",
+          "amount": 900000,
           "from": false,
           "lateAmount": null,
           "earlyUntil": ""
