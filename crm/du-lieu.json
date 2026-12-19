@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-16T19:53:11+07:00",
+    "generatedAt": "2026-12-19T15:34:49+07:00",
     "items": [
       {
         "id": "CL_c267f12e",
@@ -70,7 +70,7 @@
         "price": {
           "text": "",
           "amount": 699000,
-          "from": true,
+          "from": false,
           "lateAmount": null,
           "earlyUntil": ""
         }
