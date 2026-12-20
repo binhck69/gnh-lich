@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-19T21:38:32+07:00",
+    "generatedAt": "2026-12-20T13:14:25+07:00",
     "items": [
       {
         "id": "CL_c267f12e",
@@ -502,30 +502,6 @@
         "price": {
           "text": "",
           "amount": 4990000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
-      {
-        "id": "CL_f6d73908",
-        "title": "Nhân Tướng Trong Đời Sống",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "offline",
-        "region": "hcm",
-        "regionLabel": "Hồ Chí Minh",
-        "location": "Trường Tiểu Học, THCS và THPT Việt Mỹ VASS - 242 Cộng Hòa, Bảy Hiền, TP HCM",
-        "mapLink": "https://maps.app.goo.gl/ZwQYh22Aovzr7Sjy6",
-        "openDate": "2027-04-10",
-        "endDate": "2027-04-11",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 5900000,
           "from": false,
           "lateAmount": null,
           "earlyUntil": ""
