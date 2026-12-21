@@ -1,32 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-21T20:31:47+07:00",
+    "generatedAt": "2026-12-22T04:50:47+07:00",
     "items": [
-      {
-        "id": "CL_c267f12e",
-        "title": "Khai Vấn 3 Gốc",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "online",
-        "region": "online",
-        "regionLabel": "Zoom",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2026-12-21",
-        "endDate": "2027-01-31",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 8900000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_a9489b85",
         "title": "Thần Số Học 3 Gốc",
