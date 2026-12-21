@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-20T13:14:25+07:00",
+    "generatedAt": "2026-12-21T20:31:47+07:00",
     "items": [
       {
         "id": "CL_c267f12e",
@@ -412,30 +412,6 @@
         }
       },
       {
-        "id": "CL_8bd99abf",
-        "title": "Nhân Tướng Trong Đời Sống",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "offline",
-        "region": "hn",
-        "regionLabel": "Hà Nội",
-        "location": "BKE HN",
-        "mapLink": "https://maps.app.goo.gl/7wwyf19ddTQqjK4u5",
-        "openDate": "2027-02-27",
-        "endDate": "2027-02-28",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 5900000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
-      {
         "id": "CL_951558eb",
         "title": "Chánh Kiến 2 - Kiến Tạo Con Đường Hạnh Phúc",
         "programGroup": "",
@@ -502,6 +478,30 @@
         "price": {
           "text": "",
           "amount": 4990000,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
+        "id": "CL_8bd99abf",
+        "title": "Nhân Tướng Trong Đời Sống",
+        "programGroup": "",
+        "speaker": "",
+        "summary": "",
+        "mode": "offline",
+        "region": "hn",
+        "regionLabel": "Hà Nội",
+        "location": "BKE HN",
+        "mapLink": "https://maps.app.goo.gl/7wwyf19ddTQqjK4u5",
+        "openDate": "2027-03-27",
+        "endDate": "2027-03-28",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "",
+          "amount": 5900000,
           "from": false,
           "lateAmount": null,
           "earlyUntil": ""
