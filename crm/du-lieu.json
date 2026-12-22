@@ -1,56 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-22T10:18:47+07:00",
+    "generatedAt": "2026-12-23T00:57:34+07:00",
     "items": [
-      {
-        "id": "CL_87181e1f",
-        "title": "Talkshow - Phễu Free - Gỡ rối cuối năm 2026",
-        "programGroup": "Lớp học Gieo duyên cộng đồng",
-        "speaker": "Coach Uyển Nhiên",
-        "summary": "",
-        "mode": "online",
-        "region": "online",
-        "regionLabel": "Zoom",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2026-12-22",
-        "endDate": "2026-12-22",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "Miễn phí",
-          "amount": null,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
-      {
-        "id": "CL_a9489b85",
-        "title": "Thần Số Học 3 Gốc",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "offline",
-        "region": "hcm",
-        "regionLabel": "Hồ Chí Minh",
-        "location": "Trường Tiểu Học, THCS và THPT Việt Mỹ VASS - 242 Cộng Hòa, Bảy Hiền, TP HCM",
-        "mapLink": "https://maps.app.goo.gl/ZwQYh22Aovzr7Sjy6",
-        "openDate": "2026-12-22",
-        "endDate": "2026-12-22",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 599000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_8e5ede1e",
         "title": "Chánh Kiến Doanh Nghiệp - Đánh Thức Ý Nghĩa Cuộc Đời",
