@@ -1,32 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-26T16:03:40+07:00",
+    "generatedAt": "2026-12-27T02:42:42+07:00",
     "items": [
-      {
-        "id": "CL_8e5ede1e",
-        "title": "Chánh Kiến Doanh Nghiệp - Đánh Thức Ý Nghĩa Cuộc Đời",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "offline",
-        "region": "tinh",
-        "regionLabel": "Hải Phòng",
-        "location": "Trường Xanh Tuệ Đức, số 271 Lê Thánh Tông, Ngô Quyền, Hải Phòng",
-        "mapLink": "https://maps.app.goo.gl/riqxQvM5ViQxJLZD7",
-        "openDate": "2026-12-26",
-        "endDate": "2026-12-27",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 699000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_73deb086",
         "title": "Ngôn Từ Chạm Tâm",
