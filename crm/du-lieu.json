@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-26T04:56:13+07:00",
+    "generatedAt": "2026-12-26T16:03:40+07:00",
     "items": [
       {
         "id": "CL_8e5ede1e",
@@ -100,6 +100,30 @@
         }
       },
       {
+        "id": "CL_ab1f0191",
+        "title": "Talkshow - Phễu Free - Gỡ rối cuối năm 2026",
+        "programGroup": "Lớp học Gieo duyên cộng đồng",
+        "speaker": "Coach Uyển Nhiên",
+        "summary": "",
+        "mode": "online",
+        "region": "online",
+        "regionLabel": "Zoom",
+        "location": "",
+        "mapLink": "",
+        "openDate": "2026-12-29",
+        "endDate": "2026-12-29",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "Miễn phí",
+          "amount": null,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
         "id": "CL_75a3e9cc",
         "title": "Nghệ Thuật Lãnh Đạo Á Đông",
         "programGroup": "",
@@ -142,7 +166,7 @@
         "price": {
           "text": "",
           "amount": 299000,
-          "from": false,
+          "from": true,
           "lateAmount": null,
           "earlyUntil": ""
         }
