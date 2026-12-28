@@ -1,32 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-28T04:00:04+07:00",
+    "generatedAt": "2026-12-29T01:57:36+07:00",
     "items": [
-      {
-        "id": "CL_1559bdb4",
-        "title": "Nhân Tướng Online",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "online",
-        "region": "online",
-        "regionLabel": "Zoom",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2026-12-28",
-        "endDate": "2027-01-15",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 499000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_663b7263",
         "title": "Bí Mật Tình Yêu Hôn Nhân Bền Vững",
