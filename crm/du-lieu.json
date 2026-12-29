@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-29T01:57:36+07:00",
+    "generatedAt": "2026-12-29T09:21:51+07:00",
     "items": [
       {
         "id": "CL_663b7263",
@@ -262,6 +262,30 @@
         "price": {
           "text": "",
           "amount": 4800000,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
+      {
+        "id": "CL_f426d61e",
+        "title": "MBTI",
+        "programGroup": "",
+        "speaker": "",
+        "summary": "",
+        "mode": "online",
+        "region": "online",
+        "regionLabel": "Zoom",
+        "location": "",
+        "mapLink": "",
+        "openDate": "2027-01-26",
+        "endDate": "2027-01-28",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "",
+          "amount": 449000,
           "from": false,
           "lateAmount": null,
           "earlyUntil": ""
