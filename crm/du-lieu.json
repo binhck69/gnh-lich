@@ -1,56 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-29T09:21:51+07:00",
+    "generatedAt": "2026-12-30T00:56:39+07:00",
     "items": [
-      {
-        "id": "CL_663b7263",
-        "title": "Bí Mật Tình Yêu Hôn Nhân Bền Vững",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "online",
-        "region": "online",
-        "regionLabel": "Zoom",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2026-12-29",
-        "endDate": "2026-12-31",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 299000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
-      {
-        "id": "CL_ab1f0191",
-        "title": "Talkshow - Phễu Free - Gỡ rối cuối năm 2026",
-        "programGroup": "Lớp học Gieo duyên cộng đồng",
-        "speaker": "Coach Uyển Nhiên",
-        "summary": "",
-        "mode": "online",
-        "region": "online",
-        "regionLabel": "Zoom",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2026-12-29",
-        "endDate": "2026-12-29",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "Miễn phí",
-          "amount": null,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_75a3e9cc",
         "title": "Nghệ Thuật Lãnh Đạo Á Đông",
