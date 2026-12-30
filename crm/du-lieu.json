@@ -1,32 +1,8 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-30T18:16:02+07:00",
+    "generatedAt": "2026-12-31T01:27:46+07:00",
     "items": [
-      {
-        "id": "CL_75a3e9cc",
-        "title": "Nghệ Thuật Lãnh Đạo Á Đông",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "offline",
-        "region": "hn",
-        "regionLabel": "Hà Nội",
-        "location": "Viện Đào tạo Bách Khoa HN",
-        "mapLink": "",
-        "openDate": "2026-12-30",
-        "endDate": "2026-12-30",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 499000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
       {
         "id": "CL_2735ffc1",
         "title": "Thấu Hiểu Nhân Tâm",
