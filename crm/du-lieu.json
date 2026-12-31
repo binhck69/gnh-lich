@@ -1,7 +1,7 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-31T01:27:46+07:00",
+    "generatedAt": "2026-12-31T13:09:19+07:00",
     "items": [
       {
         "id": "CL_2735ffc1",
@@ -23,54 +23,6 @@
           "text": "",
           "amount": 299000,
           "from": true,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
-      {
-        "id": "CL_1494eadc",
-        "title": "MBTI",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "offline",
-        "region": "hn",
-        "regionLabel": "Hà Nội",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2027-01-07",
-        "endDate": "2027-01-07",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "",
-          "amount": 900000,
-          "from": false,
-          "lateAmount": null,
-          "earlyUntil": ""
-        }
-      },
-      {
-        "id": "CL_8868f370",
-        "title": "Trợ Lý AI",
-        "programGroup": "",
-        "speaker": "",
-        "summary": "",
-        "mode": "offline",
-        "region": "hcm",
-        "regionLabel": "Hồ Chí Minh",
-        "location": "",
-        "mapLink": "",
-        "openDate": "2027-01-07",
-        "endDate": "2027-01-07",
-        "imageUrl": "",
-        "detailUrl": "",
-        "registerUrl": "",
-        "price": {
-          "text": "Miễn phí",
-          "amount": null,
-          "from": false,
           "lateAmount": null,
           "earlyUntil": ""
         }
@@ -124,24 +76,24 @@
         }
       },
       {
-        "id": "CL_6e27cc15",
-        "title": "MBTI",
+        "id": "CL_8868f370",
+        "title": "Trợ Lý AI",
         "programGroup": "",
         "speaker": "",
         "summary": "",
         "mode": "offline",
         "region": "hcm",
         "regionLabel": "Hồ Chí Minh",
-        "location": "",
-        "mapLink": "",
+        "location": "Trường Tiểu Học, THCS và THPT Việt Mỹ VASS - 242 Cộng Hòa, Bảy Hiền, TP HCM",
+        "mapLink": "https://maps.app.goo.gl/xcsuGC7QZMtVwJ4C8",
         "openDate": "2027-01-14",
         "endDate": "2027-01-14",
         "imageUrl": "",
         "detailUrl": "",
         "registerUrl": "",
         "price": {
-          "text": "",
-          "amount": 900000,
+          "text": "Miễn phí",
+          "amount": null,
           "from": false,
           "lateAmount": null,
           "earlyUntil": ""
