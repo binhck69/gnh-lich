@@ -1,8 +1,32 @@
 {
   "success": true,
   "data": {
-    "generatedAt": "2026-12-31T13:09:19+07:00",
+    "generatedAt": "2026-12-31T21:24:07+07:00",
     "items": [
+      {
+        "id": "CL_aa2fcd4a",
+        "title": "Ngôn Từ Chạm Tâm",
+        "programGroup": "",
+        "speaker": "",
+        "summary": "",
+        "mode": "online",
+        "region": "online",
+        "regionLabel": "Zoom",
+        "location": "",
+        "mapLink": "",
+        "openDate": "2027-01-05",
+        "endDate": "2027-01-07",
+        "imageUrl": "",
+        "detailUrl": "",
+        "registerUrl": "",
+        "price": {
+          "text": "",
+          "amount": 390000,
+          "from": false,
+          "lateAmount": null,
+          "earlyUntil": ""
+        }
+      },
       {
         "id": "CL_2735ffc1",
         "title": "Thấu Hiểu Nhân Tâm",
